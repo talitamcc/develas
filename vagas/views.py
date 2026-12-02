@@ -1,62 +1,52 @@
-from django.http import Http404 
+from datetime import date 
 
-from django.shortcuts import render 
+from django.shortcuts import get_object_or_404, render 
 
-from vagas.dados import MINHAS_SKILLS, ler_vagas_csv 
+from vagas.dados import MINHAS_SKILLS 
 
-from vagas.regras import compatibilidade, skills_que_faltam, vaga_aberta 
+from vagas.models import Empresa, Vaga 
 
-def vagas_com_regras(): 
+from vagas.regras import compatibilidade, skills_que_faltam 
+ 
+def preparar(vaga): 
 
-    """Lê as vagas do CSV e acrescenta, em cada uma, o resultado das regras.""" 
+    """Anota na vaga o resultado das regras, para o template mostrar.""" 
 
-    vagas = ler_vagas_csv() 
+    vaga.aberta = vaga.esta_aberta() 
 
-    for vaga in vagas: 
+    vaga.compatibilidade = compatibilidade(vaga.lista_de_skills(), MINHAS_SKILLS) 
 
-        vaga["aberta"] = vaga_aberta(vaga) 
+    vaga.faltam = skills_que_faltam(vaga.lista_de_skills(), MINHAS_SKILLS) 
 
-        vaga["compatibilidade"] = compatibilidade(vaga["skills"], MINHAS_SKILLS) 
-
-        vaga["faltam"] = skills_que_faltam(vaga["skills"], MINHAS_SKILLS) 
-
-    return vagas 
+    return vaga 
 
 def home(request): 
 
-    abertas = [] 
+    total = Vaga.objects.filter(prazo__gte=date.today()).count() 
 
-    for vaga in vagas_com_regras(): 
-
-        if vaga["aberta"]: 
-
-            abertas.append(vaga) 
-
-    return render(request, "vagas/home.html", {"total": len(abertas)}) 
+    return render(request, "vagas/home.html", {"total": total}) 
 
 def mural(request): 
 
     modalidade = request.GET.get("modalidade", "") 
 
-    vagas = vagas_com_regras() 
+    vagas = Vaga.objects.all() 
 
     if modalidade: 
 
-        filtradas = [] 
+        vagas = vagas.filter(modalidade=modalidade) 
 
-        for vaga in vagas: 
+    lista = [] 
 
-            if vaga["modalidade"] == modalidade: 
+    for vaga in vagas: 
 
-                filtradas.append(vaga) 
-
-        vagas = filtradas 
+        lista.append(preparar(vaga)) 
 
     contexto = { 
 
-        "vagas": vagas, 
+        "vagas": lista, 
 
-        "total": len(vagas), 
+        "total": len(lista), 
 
         "modalidade": modalidade, 
 
@@ -66,31 +56,17 @@ def mural(request):
 
 def detalhe(request, vaga_id): 
 
-    for vaga in vagas_com_regras(): 
+    vaga = get_object_or_404(Vaga, id=vaga_id) 
 
-        if vaga["id"] == vaga_id: 
-
-            return render(request, "vagas/detalhe.html", {"vaga": vaga}) 
-
-    raise Http404("Vaga não encontrada") 
+    return render(request, "vagas/detalhe.html", {"vaga": preparar(vaga)}) 
 
 def sobre(request): 
 
-    vagas = ler_vagas_csv() 
-
-    empresas = [] 
-
-    for vaga in vagas: 
-
-        if vaga["empresa"] not in empresas: 
-
-            empresas.append(vaga["empresa"]) 
-
     contexto = { 
 
-        "total": len(vagas), 
+        "total": Vaga.objects.count(), 
 
-        "empresas": len(empresas), 
+        "empresas": Empresa.objects.count(), 
 
     } 
 
