@@ -1,107 +1,127 @@
-{% extends "vagas/base.html" %} 
 
-{% block titulo %}DevElas | Vagas de tecnologia para mulheres{% endblock %} 
+{% extends "vagas/base.html" %}
 
-{% block conteudo %} 
+{% block titulo %}DevElas | Vagas de tecnologia para mulheres{% endblock %}
 
-  <section class="bg-white border-bottom"> 
+{% block conteudo %}
 
-    <div class="container py-5"> 
+  <section class="bg-white border-bottom">
 
-      <h1 class="display-4 fw-bold text-develas">DevElas</h1> 
+    <div class="container py-5">
 
-      <p class="lead">Conectando mulheres, transformando futuros através da tecnologia!💻💜🌻</p> 
+      <h1 class="display-4 fw-bold text-develas">DevElas</h1>
 
-      <p class="text-muted">{{ total }} vagas abertas agora no mural.</p> 
+      <p class="lead">Conectando mulheres, transformando futuros através da tecnologia!💻💜🌻</p>
 
-      <div class="d-flex flex-wrap gap-2"> 
+      <p class="text-muted">{{ total }} vagas abertas agora no mural.</p>
 
-        <a class="btn btn-develas btn-lg" href="{% url 'mural' %}">Ver vagas</a> 
+      <div class="d-flex flex-wrap gap-2">
 
-        <a class="btn btn-borda btn-lg" href="{% url 'sobre' %}">Conheça o Coletivo</a> 
+        <a class="btn btn-develas btn-lg" href="{% url 'mural' %}">Ver vagas</a>
 
-      </div> 
+        <a class="btn btn-borda btn-lg" href="{% url 'sobre' %}">Conheça o Coletivo</a>
 
-    </div> 
+      </div>
 
-  </section> 
+    </div>
 
-  <section class="container py-5"> 
+  </section>
 
-    <h2 class="h4 mb-4 text-center text-md-start">Por que a DevElas?</h2> 
+  <section class="container py-5">
 
-    <div class="row g-4"> 
+    <h2 class="h4 mb-4 text-center text-md-start">Por que a DevElas?</h2>
 
-      <div class="col-md-4"> 
+    <div class="row g-4">
 
-        <div class="card h-100 border-0 shadow-sm borda-destaque"> 
+      <div class="col-md-4">
 
-          <div class="card-body"> 
-              <div class="fs-2 mb-2" aria-hidden="true">💼</div
-
-            <h3 class="h5 text-develas">Oportunidades que aproximam</h3> 
-
-            <p class="card-text"> 
-
-              Encontre vagas na área de tecnologia reunidas em um só lugar.
-      Mais praticidade para descobrir novos caminhos e conquistar seu espaço profissional. 
-
-            </p> 
-
-          </div> 
-
-        </div> 
-
-      </div> 
-
-      <div class="col-md-4"> 
-
-        <div class="card h-100 border-0 shadow-sm borda-destaque"> 
+        <div class="card h-100 border-0 shadow-sm borda-destaque">
 
           <div class="card-body">
-              <div class="fs-2 mb-2" aria-hidden="true">🎯</div> 
 
-            <h3 class="h5 text-develas">Seu talento, suas escolhas</h3> 
+            <div class="fs-2 mb-2" aria-hidden="true">💼</div>
 
-            <p class="card-text"> 
+            <h3 class="h5 text-develas">Oportunidades que aproximam</h3>
 
+            <p class="card-text">
+              Encontre vagas na área de tecnologia reunidas em um só lugar.
+              Mais praticidade para descobrir novos caminhos e conquistar seu espaço profissional.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="card h-100 border-0 shadow-sm borda-destaque">
+
+          <div class="card-body">
+
+            <div class="fs-2 mb-2" aria-hidden="true">🎯</div>
+
+            <h3 class="h5 text-develas">Seu talento, suas escolhas</h3>
+
+            <p class="card-text">
               Busque oportunidades presenciais, híbridas ou remotas e encontre
-        possibilidades que combinam com seus objetivos e sua realidade.
+              possibilidades que combinam com seus objetivos e sua realidade.
+            </p>
 
+          </div>
 
-            </p> 
+        </div>
 
-          </div> 
+      </div>
 
-        </div> 
+      <div class="col-md-4">
 
-      </div> 
+        <div class="card h-100 border-0 shadow-sm borda-destaque">
 
-      <div class="col-md-4"> 
+          <div class="card-body">
 
-        <div class="card h-100 border-0 shadow-sm borda-destaque"> 
+            <div class="fs-2 mb-2" aria-hidden="true">🤝</div>
 
-          <div class="card-body"> 
-             <div class="fs-2 mb-2" aria-hidden="true">🤝</div>
+            <h3 class="h5 text-develas">Mulheres apoiando mulheres</h3>
 
-            <h3 class="h5 text-develas">Mulheres apoiando mulheres</h3> 
-
-            <p class="card-text"> 
-
+            <p class="card-text">
               Uma iniciativa criada para conectar, incentivar e fortalecer
-        mulheres que desejam construir seu futuro no universo da tecnologia.
- 
+              mulheres que desejam construir seu futuro no universo da tecnologia.
+            </p>
 
-            </p> 
+          </div>
 
-          </div> 
+        </div>
 
-        </div> 
+      </div>
 
-      </div> 
+    </div>
 
-    </div> 
+  </section>
 
-  </section> 
+  {% if destaques %}
 
-{% endblock %} 
+    <section class="container pb-5">
+
+      <h2 class="h4 mb-4 text-center text-md-start">Fecham em breve</h2>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        {% for vaga in destaques %}
+
+          <div class="col">
+
+            {% include "vagas/partials/card_vaga.html" %}
+
+          </div>
+
+        {% endfor %}
+
+      </div>
+
+    </section>
+
+  {% endif %}
+
+{% endblock %}

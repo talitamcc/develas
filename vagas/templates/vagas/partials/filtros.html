@@ -1,0 +1,89 @@
+<form method="get" action="{% url 'mural' %}" 
+
+      class="card border-0 shadow-sm mb-4"> 
+
+  <div class="card-body row g-3 align-items-end"> 
+
+    <div class="col-md-3"> 
+
+      <label for="area" class="form-label">Área</label> 
+
+      <select id="area" name="area" class="form-select"> 
+
+        <option value="">Todas</option> 
+
+        {% for opcao in areas %} 
+
+          <option value="{{ opcao.nome }}" 
+
+                  {% if opcao.nome == area %}selected{% endif %}> 
+
+            {{ opcao.nome }} 
+
+          </option> 
+
+        {% endfor %} 
+
+      </select> 
+
+    </div> 
+
+    <div class="col-md-3"> 
+
+      <label for="nivel" class="form-label">Nível</label> 
+
+      <select id="nivel" name="nivel" class="form-select"> 
+
+        <option value="">Todos</option> 
+
+        {% for valor, rotulo in niveis %} 
+
+          <option value="{{ valor }}" 
+
+                  {% if valor == nivel %}selected{% endif %}> 
+
+            {{ rotulo }} 
+
+          </option> 
+
+        {% endfor %} 
+
+      </select> 
+
+    </div> 
+
+    <div class="col-md-3"> 
+
+      <label for="modalidade" class="form-label">Modalidade</label> 
+
+      <select id="modalidade" name="modalidade" class="form-select"> 
+
+        <option value="">Todas</option> 
+
+        {% for valor, rotulo in modalidades %} 
+
+          <option value="{{ valor }}" 
+
+                  {% if valor == modalidade %}selected{% endif %}> 
+
+            {{ rotulo }} 
+
+          </option> 
+
+        {% endfor %} 
+
+      </select> 
+
+    </div> 
+
+    <div class="col-md-3 d-flex gap-2"> 
+
+      <button type="submit" class="btn btn-develas flex-fill">Filtrar</button> 
+
+      <a href="{% url 'mural' %}" class="btn btn-borda flex-fill">Limpar</a> 
+
+    </div> 
+
+  </div> 
+
+</form> 
