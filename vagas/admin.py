@@ -1,6 +1,6 @@
 from django.contrib import admin 
 
-from vagas.models import Area, Empresa, Vaga 
+from vagas.models import Area, Empresa, Mentora, Vaga 
 
 # Textos do painel da coordenação 
 
@@ -41,3 +41,13 @@ class VagaAdmin(admin.ModelAdmin):
     def aberta(self, vaga): 
 
         return vaga.esta_aberta() 
+
+@admin.register(Mentora) 
+
+class MentoraAdmin(admin.ModelAdmin): 
+
+    list_display = ["nome", "area", "cargo", "anos_de_experiencia", "disponivel"] 
+
+    list_filter = ["disponivel", "area"] 
+
+    search_fields = ["nome", "cargo", "empresa"] 

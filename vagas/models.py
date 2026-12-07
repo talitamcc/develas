@@ -105,3 +105,47 @@ class Vaga(models.Model):
         """Devolve True se a vaga ainda aceita candidaturas.""" 
 
         return self.prazo >= date.today() 
+
+class Mentora(models.Model): 
+
+    """Uma mentora do Coletivo, que ajuda quem está começando na área.""" 
+
+    nome = models.CharField(max_length=100) 
+
+    area = models.ForeignKey(Area, verbose_name="área", on_delete=models.PROTECT) 
+
+    cargo = models.CharField(max_length=100) 
+
+    empresa = models.CharField(max_length=100, blank=True) 
+
+    anos_de_experiencia = models.PositiveIntegerField("anos de experiência") 
+
+    bio = models.TextField() 
+
+    linkedin = models.URLField("LinkedIn", blank=True) 
+
+    disponivel = models.BooleanField("disponível para mentorar", default=True) 
+
+    class Meta: 
+
+        ordering = ["nome"] 
+
+    def __str__(self): 
+
+        return self.nome 
+
+    def selo(self): 
+
+        """Devolve um selo de acordo com os anos de experiência.""" 
+
+        if self.anos_de_experiencia >= 10: 
+
+            return "Veterana" 
+
+        elif self.anos_de_experiencia >= 5: 
+
+            return "Experiente" 
+
+        else: 
+
+            return "Em ascensão" 
