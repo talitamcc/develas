@@ -1,0 +1,73 @@
+{% extends "vagas/base.html" %} 
+
+{% block titulo %}Mentoras | DevElas{% endblock %} 
+
+{% block conteudo %} 
+
+  <section class="bg-white border-bottom"> 
+
+    <div class="container py-5"> 
+
+      <h1 class="display-5 fw-bold text-develas">Mentoras do Coletivo</h1> 
+
+      <p class="lead col-lg-8"> 
+
+        Mulheres que já estão na tecnologia e ajudam quem está chegando: 
+
+        tiram dúvidas, revisam portfólios e conversam sobre carreira. 
+
+      </p> 
+
+    </div> 
+
+  </section> 
+
+  <section class="container py-5"> 
+
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-4"> 
+
+      <a class="btn btn-borda {% if not so_disponiveis %}active{% endif %}" 
+
+         href="{% url 'mentoras' %}">Todas</a> 
+
+      <a class="btn btn-borda {% if so_disponiveis %}active{% endif %}" 
+
+         href="{% url 'mentoras' %}?disponiveis=1">Só as disponíveis</a> 
+
+      <span class="text-muted ms-md-2"> 
+
+        {{ total }} mentora{{ total|pluralize }} 
+
+      </span> 
+
+    </div> 
+
+    {% if mentoras %} 
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"> 
+
+        {% for mentora in mentoras %} 
+
+          <div class="col"> 
+
+            {% include "vagas/partials/card_mentora.html" %} 
+
+          </div> 
+
+        {% endfor %} 
+
+      </div> 
+
+    {% else %} 
+
+      <div class="alert alert-light border"> 
+
+        Nenhuma mentora publicada por enquanto. Volte em breve! 
+
+      </div> 
+
+    {% endif %} 
+
+  </section> 
+
+{% endblock %} 

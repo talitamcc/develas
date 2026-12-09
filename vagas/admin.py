@@ -46,8 +46,56 @@ class VagaAdmin(admin.ModelAdmin):
 
 class MentoraAdmin(admin.ModelAdmin): 
 
-    list_display = ["nome", "area", "cargo", "anos_de_experiencia", "disponivel"] 
+    list_display = ["nome", "area", "cargo", "selo", "disponivel", "publicada"] 
 
-    list_filter = ["disponivel", "area"] 
+    list_editable = ["disponivel"] 
+
+    list_filter = ["publicada", "disponivel", "area"] 
 
     search_fields = ["nome", "cargo", "empresa"] 
+
+    actions = ["publicar", "tirar_do_site"] 
+
+    fieldsets = [ 
+
+        ("Quem é", { 
+
+            "fields": ["nome", "area", "cargo", "empresa", "anos_de_experiencia"], 
+
+        }), 
+
+        ("O que aparece no site", { 
+
+            "fields": ["bio", "linkedin", "disponivel"], 
+
+        }), 
+
+        ("Publicação", { 
+
+            "fields": ["publicada"], 
+
+        }), 
+
+    ] 
+
+    @admin.display(description="selo") 
+
+    def selo(self, mentora): 
+
+        return mentora.selo() 
+
+    @admin.action(description="Publicar no site", permissions=["change"]) 
+
+    def publicar(self, request, queryset): 
+
+        total = queryset.update(publicada=True) 
+
+        self.message_user(request, f"{total} mentora(s) publicada(s) no site.") 
+
+    @admin.action(description="Tirar do site", permissions=["change"]) 
+
+    def tirar_do_site(self, request, queryset): 
+
+        total = queryset.update(publicada=False) 
+
+        self.message_user(request, f"{total} mento fora do site.") 

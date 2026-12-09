@@ -1,0 +1,67 @@
+<div class="card h-100 border-0 shadow-sm borda-destaque"> 
+
+  <div class="card-body"> 
+
+    <div class="d-flex align-items-center gap-3 mb-3"> 
+
+      <div class="avatar-mentora">{{ mentora.iniciais }}</div> 
+
+      <div> 
+
+        <h2 class="h5 mb-0">{{ mentora.nome }}</h2> 
+
+        <p class="text-muted small mb-0"> 
+
+          {{ mentora.cargo }} 
+
+          {% if mentora.empresa %}· {{ mentora.empresa }}{% endif %} 
+
+        </p> 
+
+      </div> 
+
+    </div> 
+
+    <p class="mb-2"> 
+
+      <span class="badge badge-develas">{{ mentora.area }}</span> 
+
+      <span class="badge text-bg-light border">{{ mentora.selo }}</span> 
+
+      <span class="badge text-bg-light border"> 
+
+        {{ mentora.anos_de_experiencia }} anos na área 
+
+      </span> 
+
+    </p> 
+
+    <p class="card-text">{{ mentora.bio }}</p> 
+
+  </div> 
+
+  <div class="card-footer bg-transparent border-0 pb-3"> 
+
+    {% if mentora.disponivel %} 
+
+      <p class="small text-success fw-semibold mb-2">✅ Aceitando mentoradas</p> 
+
+    {% else %} 
+
+      <p class="small text-muted mb-2">⏸️ Agenda cheia no momento</p> 
+
+    {% endif %} 
+
+    {% if mentora.linkedin %} 
+
+      <a class="btn btn-borda btn-sm" href="{{ mentora.linkedin }}" target="_blank"> 
+
+        Ver LinkedIn 
+
+      </a> 
+
+    {% endif %} 
+
+  </div> 
+
+</div> 

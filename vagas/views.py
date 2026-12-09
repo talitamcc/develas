@@ -4,7 +4,7 @@ from django.shortcuts import get_object_or_404, render
 
 from vagas.dados import MINHAS_SKILLS 
 
-from vagas.models import Area, Empresa, Vaga 
+from vagas.models import Area, Empresa, Mentora, Vaga 
 
 from vagas.regras import compatibilidade, skills_que_faltam 
 
@@ -97,6 +97,28 @@ def detalhe(request, vaga_id):
     vaga = get_object_or_404(Vaga, id=vaga_id) 
 
     return render(request, "vagas/detalhe.html", {"vaga": preparar(vaga)}) 
+
+def mentoras(request): 
+
+    lista = Mentora.objects.filter(publicada=True) 
+
+    so_disponiveis = request.GET.get("disponiveis") == "1" 
+
+    if so_disponiveis: 
+
+        lista = lista.filter(disponivel=True) 
+
+    contexto = { 
+
+        "mentoras": lista, 
+
+        "total": lista.count(), 
+
+        "so_disponiveis": so_disponiveis, 
+
+    } 
+
+    return render(request, "vagas/mentoras.html", contexto) 
 
 def sobre(request): 
 
