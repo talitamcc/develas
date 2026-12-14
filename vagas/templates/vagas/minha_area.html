@@ -1,0 +1,85 @@
+{% extends "vagas/base.html" %} 
+
+{% block titulo %}Minha área | DevElas{% endblock %} 
+
+{% block conteudo %} 
+
+  <section class="bg-white border-bottom"> 
+
+    <div class="container py-5"> 
+
+      <span class="badge badge-develas mb-2">{{ nivel }}</span> 
+
+      <h1 class="display-6 fw-bold text-develas">Olá, {{ user.username }}!</h1> 
+
+      <p class="lead mb-0"> 
+
+        Você entrou em {{ user.last_login|date:"d/m/Y" }} 
+
+        às {{ user.last_login|time:"H:i" }}. 
+
+      </p> 
+
+    </div> 
+
+  </section> 
+
+  <section class="container py-5"> 
+
+    <h2 class="h4 mb-3">O que você pode fazer</h2> 
+
+    <ul class="list-group mb-5"> 
+
+      <li class="list-group-item">✅ Ver as vagas e as mentoras do Coletivo</li> 
+
+      {% if perms.vagas.change_vaga %} 
+
+        <li class="list-group-item"> 
+
+          ✅ Acompanhar as vagas na <a href="{% url 'equipe' %}">página da equipe</a> 
+
+        </li> 
+
+      {% endif %} 
+
+      {% if user.is_staff %} 
+
+        <li class="list-group-item"> 
+
+          ✅ Cadastrar e editar no <a href="{% url 'admin:index' %}">painel</a> 
+
+        </li> 
+
+      {% endif %} 
+
+      {% if perms.vagas.change_mentora %} 
+
+        <li class="list-group-item">✅ Publicar mentoras no site</li> 
+
+      {% endif %} 
+
+    </ul> 
+
+    {% if destaques %} 
+
+      <h2 class="h4 mb-4">Fecham em breve</h2> 
+
+      <div class="row row-cols-1 row-cols-md-3 g-4"> 
+
+        {% for vaga in destaques %} 
+
+          <div class="col"> 
+
+            {% include "vagas/partials/card_vaga.html" %} 
+
+          </div> 
+
+        {% endfor %} 
+
+      </div> 
+
+    {% endif %} 
+
+  </section> 
+
+{% endblock %} 

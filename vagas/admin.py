@@ -1,5 +1,7 @@
 from django.contrib import admin 
 
+from django.utils.html import format_html 
+
 from vagas.models import Area, Empresa, Mentora, Vaga 
 
 # Textos do painel da coordenação 
@@ -46,11 +48,39 @@ class VagaAdmin(admin.ModelAdmin):
 
 class MentoraAdmin(admin.ModelAdmin): 
 
-    list_display = ["nome", "area", "cargo", "selo", "disponivel", "publicada"] 
+    list_display = [ 
+
+        "miniatura", 
+
+        "nome", 
+
+        "area", 
+
+        "cargo", 
+
+        "selo", 
+
+        "disponivel", 
+
+        "publicada", 
+
+    ] 
+
+    list_display_links = ["miniatura", "nome"] 
 
     list_editable = ["disponivel"] 
 
-    list_filter = ["publicada", "disponivel", "area"] 
+    list_filter = [ 
+
+        "publicada", 
+
+        "disponivel", 
+
+        "area", 
+
+        ("foto", admin.EmptyFieldListFilter), 
+
+    ] 
 
     search_fields = ["nome", "cargo", "empresa"] 
 
@@ -66,7 +96,7 @@ class MentoraAdmin(admin.ModelAdmin):
 
         ("O que aparece no site", { 
 
-            "fields": ["bio", "linkedin", "disponivel"], 
+            "fields": ["foto", "bio", "linkedin", "disponivel"], 
 
         }), 
 
@@ -84,6 +114,24 @@ class MentoraAdmin(admin.ModelAdmin):
 
         return mentora.selo() 
 
+    @admin.display(description="foto") 
+
+    def miniatura(self, mentora): 
+
+        if mentora.foto: 
+
+            return format_html( 
+
+                '<img src="{}" width="44" height="44" ' 
+
+                'style="border-radius: 50%; object-fit: cover">', 
+
+                mentora.foto.url, 
+
+            ) 
+
+        return "sem foto" 
+
     @admin.action(description="Publicar no site", permissions=["change"]) 
 
     def publicar(self, request, queryset): 
@@ -98,4 +146,4 @@ class MentoraAdmin(admin.ModelAdmin):
 
         total = queryset.update(publicada=False) 
 
-        self.message_user(request, f"{total} mento fora do site.") 
+        self.message_user(request, f"{total} mentora(s) fora do site.") 

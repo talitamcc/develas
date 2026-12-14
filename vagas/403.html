@@ -1,0 +1,27 @@
+{% extends "vagas/base.html" %} 
+
+{% block titulo %}Acesso restrito | DevElas{% endblock %} 
+
+{% block conteudo %} 
+
+  <section class="container py-5 text-center"> 
+
+    <p class="display-1 mb-0">🔒</p> 
+
+    <h1 class="h2 fw-bold text-develas">Esta página é só para a equipe</h1> 
+
+    <p class="lead"> 
+
+      Você está logada, mas a sua conta não tem permissão para ver esta página. 
+
+    </p> 
+
+    <a class="btn btn-develas" href="{% url 'minha_area' %}"> 
+
+      Voltar para a Minha área 
+
+    </a> 
+
+  </section> 
+
+{% endblock %} 

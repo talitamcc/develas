@@ -26,7 +26,7 @@
 
     <div class="collapse navbar-collapse" id="menu"> 
 
-      <ul class="navbar-nav ms-auto"> 
+      <ul class="navbar-nav ms-auto align-items-md-center"> 
 
         <li class="nav-item"> 
 
@@ -69,6 +69,50 @@
              href="{% url 'contato' %}">Fale Conosco</a> 
 
         </li> 
+
+        {% if user.is_authenticated %} 
+
+          <li class="nav-item"> 
+
+            <a class="nav-link {% if pagina == 'minha_area' %}active{% endif %}" 
+
+               href="{% url 'minha_area' %}">Minha área</a> 
+
+          </li> 
+
+          {% if perms.vagas.change_vaga %} 
+
+            <li class="nav-item"> 
+
+              <a class="nav-link {% if pagina == 'equipe' %}active{% endif %}" 
+
+                 href="{% url 'equipe' %}">Equipe</a> 
+
+            </li> 
+
+          {% endif %} 
+
+          <li class="nav-item d-flex my-2 my-md-0 ms-md-2"> 
+
+            <form method="post" action="{% url 'sair' %}"> 
+
+              {% csrf_token %} 
+
+              <button type="submit" class="btn btn-outline-light btn-sm">Sair</button> 
+
+            </form> 
+
+          </li> 
+
+        {% else %} 
+
+          <li class="nav-item d-flex my-2 my-md-0 ms-md-2"> 
+
+            <a class="btn btn-light btn-sm" href="{% url 'entrar' %}">Entrar</a> 
+
+          </li> 
+
+        {% endif %} 
 
       </ul> 
 

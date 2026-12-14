@@ -1,0 +1,97 @@
+{% extends "vagas/base.html" %} 
+
+{% block titulo %}Equipe | DevElas{% endblock %} 
+
+{% block conteudo %} 
+
+  <section class="bg-white border-bottom"> 
+
+    <div class="container py-5"> 
+
+      <h1 class="display-6 fw-bold text-develas">Página da equipe</h1> 
+
+      <p class="lead mb-0"> 
+
+        Vagas abertas no mural: {{ abertas }}. 
+
+      </p> 
+
+    </div> 
+
+  </section> 
+
+  <section class="container py-5"> 
+
+    <div class="row g-4"> 
+
+      <div class="col-lg-7"> 
+
+        <h2 class="h5 mb-3">Fecham nos próximos 90 dias</h2> 
+
+        <ul class="list-group"> 
+
+          {% for vaga in fechando %} 
+
+            <li class="list-group-item d-flex justify-content-between gap-2"> 
+
+              <span>{{ vaga.titulo }} · {{ vaga.empresa }}</span> 
+
+              <span class="text-muted">{{ vaga.prazo|date:"d/m/Y" }}</span> 
+
+            </li> 
+
+          {% empty %} 
+
+            <li class="list-group-item text-muted"> 
+
+              Nenhuma vaga fecha nos próximos 90 dias. 
+
+            </li> 
+
+          {% endfor %} 
+
+        </ul> 
+
+      </div> 
+
+      <div class="col-lg-5"> 
+
+        <h2 class="h5 mb-3">Mentoras fora do site</h2> 
+
+        <ul class="list-group"> 
+
+          {% for mentora in sem_publicar %} 
+
+            <li class="list-group-item">{{ mentora.nome }}</li> 
+
+          {% empty %} 
+
+            <li class="list-group-item text-muted"> 
+
+              Todas as mentoras estão publicadas. 
+
+            </li> 
+
+          {% endfor %} 
+
+        </ul> 
+
+        {% if perms.vagas.change_mentora %} 
+
+          <a class="btn btn-borda btn-sm mt-3" 
+
+             href="{% url 'admin:vagas_mentora_changelist' %}"> 
+
+            Publicar no painel 
+
+          </a> 
+
+        {% endif %} 
+
+      </div> 
+
+    </div> 
+
+  </section> 
+
+{% endblock %} 
