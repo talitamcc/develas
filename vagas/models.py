@@ -1,5 +1,9 @@
 from datetime import date 
 
+from django.contrib.auth.models import User 
+
+from django.core.validators import MinLengthValidator 
+
 from django.db import models 
 
 from vagas.regras import validar_tamanho_da_foto 
@@ -175,3 +179,55 @@ class Mentora(models.Model):
         else: 
 
             return "Em ascensão" 
+
+class Candidatura(models.Model): 
+
+    """A candidatura de uma usuária a uma vaga: no máximo uma por vaga.""" 
+
+    candidata = models.ForeignKey( 
+
+        User, on_delete=models.CASCADE, related_name="candidaturas" 
+
+    ) 
+
+    vaga = models.ForeignKey( 
+
+        Vaga, on_delete=models.CASCADE, related_name="candidaturas" 
+
+    ) 
+
+    mensagem = models.TextField( 
+
+        "por que esta vaga?", 
+
+        validators=[MinLengthValidator(30)], 
+
+        help_text="Conte em poucas linhas por que você quer esta vaga.", 
+
+    ) 
+
+    portfolio = models.URLField( 
+
+        "link do portfólio", blank=True, help_text="Seu GitHub, LinkedIn ou site." 
+
+    ) 
+
+    enviada_em = models.DateTimeField("enviada em", auto_now_add=True) 
+
+    class Meta: 
+
+        ordering = ["-enviada_em"] 
+
+        constraints = [ 
+
+            models.UniqueConstraint( 
+
+                fields=["candidata", "vaga"], name="uma_candidatura_por_vaga" 
+
+            ), 
+
+        ] 
+
+    def __str__(self): 
+
+        return f"{self.candidata} para {self.vaga.titulo}" 

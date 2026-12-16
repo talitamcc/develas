@@ -60,6 +60,42 @@
 
     </ul> 
 
+    <h2 class="h4 mb-3">Minhas candidaturas</h2> 
+
+    <ul class="list-group mb-5"> 
+
+      {% for candidatura in candidaturas %} 
+
+        <li class="list-group-item d-flex flex-wrap justify-content-between gap-2"> 
+
+          <a href="{% url 'detalhe' candidatura.vaga.id %}"> 
+
+            {{ candidatura.vaga.titulo }} · {{ candidatura.vaga.empresa }} 
+
+          </a> 
+
+          <span class="text-muted"> 
+
+            enviada em {{ candidatura.enviada_em|date:"d/m/Y" }} 
+
+          </span> 
+
+        </li> 
+
+      {% empty %} 
+
+        <li class="list-group-item text-muted"> 
+
+          Você ainda não se candidatou a nenhuma vaga. 
+
+          <a href="{% url 'mural' %}">Ver o mural</a> 
+
+        </li> 
+
+      {% endfor %} 
+
+    </ul> 
+
     {% if destaques %} 
 
       <h2 class="h4 mb-4">Fecham em breve</h2> 

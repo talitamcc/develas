@@ -4,7 +4,17 @@
 
     <div class="d-flex align-items-center gap-3 mb-3"> 
 
-      <div class="avatar-mentora">{{ mentora.iniciais }}</div> 
+      {% if mentora.foto %} 
+
+        <img class="foto-mentora {% if not mentora.disponivel %}indisponivel{% endif %}" 
+
+             src="{{ mentora.foto.url }}" alt="Foto de {{ mentora.nome }}"> 
+
+      {% else %} 
+
+        <div class="avatar-mentora">{{ mentora.iniciais }}</div> 
+
+      {% endif %} 
 
       <div> 
 
@@ -44,7 +54,7 @@
 
     {% if mentora.disponivel %} 
 
-      <p class="small text-success fw-semibold mb-2">✅ "Juntas, crescemos mais!" 💜 </p> 
+      <p class="small text-success fw-semibold mb-2">✅ Aceitando mentoradas</p> 
 
     {% else %} 
 

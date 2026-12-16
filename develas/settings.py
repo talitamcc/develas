@@ -136,3 +136,9 @@ LOGOUT_REDIRECT_URL = "home"
 MEDIA_URL = "media/" 
 
 MEDIA_ROOT = BASE_DIR / "media" 
+
+# Avisos do site (aula 16): o "error" do Django vira o "danger" do Bootstrap 
+
+from django.contrib.messages import constants as messages 
+
+MESSAGE_TAGS = {messages.ERROR: "danger"} 

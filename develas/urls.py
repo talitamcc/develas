@@ -22,6 +22,8 @@ urlpatterns = [
 
     path("vagas/<int:vaga_id>/", views.detalhe, name="detalhe"), 
 
+    path("vagas/<int:vaga_id>/candidatar/", views.candidatar, name="candidatar"), 
+
     path("mentoras/", views.mentoras, name="mentoras"), 
 
     path("contato/", views.contato, name="contato"), 
@@ -37,3 +39,7 @@ urlpatterns = [
     path("equipe/", views.equipe, name="equipe"), 
 
 ] 
+
+# Com o DEBUG ligado, o próprio Django entrega as fotos enviadas. 
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT) 

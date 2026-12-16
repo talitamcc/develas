@@ -1,6 +1,6 @@
 {% extends "vagas/base.html" %} 
- 
-{% block titulo %}{{ vaga.titulo }} | DevElas{% endblock %} 
+
+{% block titulo %}{{ vaga.titulo }} | DevElas{% endblock %}  
 
 {% block conteudo %} 
 
@@ -88,13 +88,21 @@
 
         <div class="d-flex flex-wrap gap-2 mt-4"> 
 
-          {% if vaga.aberta %} 
+          {% if candidatura %} 
 
-            <button class="btn btn-develas" type="button" disabled> 
+            <span class="btn btn-success disabled"> 
 
-              Candidaturas abrem em breve 
+              ✅ Você se candidatou em {{ candidatura.enviada_em|date:"d/m/Y" }} 
 
-            </button> 
+            </span> 
+
+          {% elif vaga.aberta %} 
+
+            <a class="btn btn-develas" href="{% url 'candidatar' vaga.id %}"> 
+
+              Quero me candidatar 
+
+            </a> 
 
           {% else %} 
 

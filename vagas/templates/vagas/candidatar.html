@@ -1,0 +1,95 @@
+{% extends "vagas/base.html" %} 
+
+{% block titulo %}Candidatura | DevElas{% endblock %} 
+
+{% block conteudo %} 
+
+  <div class="container py-5"> 
+
+    <a class="btn btn-borda btn-sm mb-4" href="{% url 'detalhe' vaga.id %}"> 
+
+      ← Voltar para a vaga 
+
+    </a> 
+
+    <div class="row justify-content-center"> 
+
+      <div class="col-lg-8"> 
+
+        <div class="card border-0 shadow-sm borda-destaque"> 
+
+          <div class="card-body p-4 p-md-5"> 
+
+            <p class="text-muted mb-1">Candidatura para</p> 
+
+            <h1 class="h3 fw-bold text-develas">{{ vaga.titulo }}</h1> 
+
+            <p class="text-muted mb-4"> 
+
+              {{ vaga.empresa }} · inscrições até {{ vaga.prazo|date:"d/m/Y" }} 
+
+            </p> 
+
+            <form method="post"> 
+
+              {% csrf_token %} 
+
+              <div class="mb-3"> 
+
+                <label class="form-label fw-semibold" for="id_mensagem"> 
+
+                  Por que esta vaga? 
+
+                </label> 
+
+                <textarea class="form-control" name="mensagem" id="id_mensagem" rows="5" 
+
+                          required>{{ form.mensagem.value|default:'' }}</textarea> 
+
+                <div class="form-text">{{ form.mensagem.help_text }}</div> 
+
+                {% for erro in form.mensagem.errors %} 
+
+                  <div class="text-danger small">{{ erro }}</div> 
+
+                {% endfor %} 
+
+              </div> 
+
+              <div class="mb-4"> 
+
+                <label class="form-label fw-semibold" for="id_portfolio"> 
+
+                  Link do portfólio (opcional) 
+
+                </label> 
+
+                <input class="form-control" type="url" name="portfolio" 
+
+                       id="id_portfolio" value="{{ form.portfolio.value|default:'' }}"> 
+
+                <div class="form-text">{{ form.portfolio.help_text }}</div> 
+
+                {% for erro in form.portfolio.errors %} 
+
+                  <div class="text-danger small">{{ erro }}</div> 
+
+                {% endfor %} 
+
+              </div> 
+
+              <button class="btn btn-develas" type="submit">Enviar candidatura</button> 
+
+            </form> 
+
+          </div> 
+
+        </div> 
+
+      </div> 
+
+    </div> 
+
+  </div> 
+
+{% endblock %} 

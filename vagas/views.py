@@ -1,5 +1,7 @@
 from datetime import date, timedelta 
 
+from django.contrib import messages 
+
 from django.contrib.auth import login 
 
 from django.contrib.auth.decorators import login_required, permission_required 
@@ -10,7 +12,9 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from vagas.dados import MINHAS_SKILLS 
 
-from vagas.models import Area, Empresa, Mentora, Vaga 
+from vagas.forms import CandidaturaForm 
+
+from vagas.models import Area, Candidatura, Empresa, Mentora, Vaga 
 
 from vagas.regras import compatibilidade, skills_que_faltam 
 
@@ -102,7 +106,67 @@ def detalhe(request, vaga_id):
 
     vaga = get_object_or_404(Vaga, id=vaga_id) 
 
-    return render(request, "vagas/detalhe.html", {"vaga": preparar(vaga)}) 
+    candidatura = None 
+
+    if request.user.is_authenticated: 
+
+        candidatura = vaga.candidaturas.filter(candidata=request.user).first() 
+
+    contexto = { 
+
+        "vaga": preparar(vaga), 
+
+        "candidatura": candidatura, 
+
+    } 
+
+    return render(request, "vagas/detalhe.html", contexto) 
+
+@login_required 
+
+def candidatar(request, vaga_id): 
+
+    vaga = get_object_or_404(Vaga, id=vaga_id) 
+
+    if not vaga.esta_aberta(): 
+
+        messages.error(request, "Esta vaga já encerrou as inscrições.") 
+
+        return redirect("detalhe", vaga_id=vaga.id) 
+
+    if vaga.candidaturas.filter(candidata=request.user).exists(): 
+
+        messages.info(request, "Você já se candidatou a esta vaga.") 
+
+        return redirect("detalhe", vaga_id=vaga.id) 
+
+    if request.method == "POST": 
+
+        formulario = CandidaturaForm(request.POST) 
+
+        if formulario.is_valid(): 
+
+            candidatura = formulario.save(commit=False) 
+
+            candidatura.candidata = request.user 
+
+            candidatura.vaga = vaga 
+
+            candidatura.save() 
+
+            aviso = f"Candidatura enviada para {vaga.titulo}. Boa sorte!" 
+
+            messages.success(request, aviso) 
+
+            return redirect("minha_area") 
+
+    else: 
+
+        formulario = CandidaturaForm() 
+
+    contexto = {"vaga": vaga, "form": formulario} 
+
+    return render(request, "vagas/candidatar.html", contexto) 
 
 def mentoras(request): 
 
@@ -195,6 +259,8 @@ def minha_area(request):
         "nivel": nivel_de_acesso(request.user), 
 
         "destaques": destaques, 
+
+        "candidaturas": request.user.candidaturas.all(), 
 
     } 
 
